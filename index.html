@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Routiers Pontois — Transport routier &amp; matériaux à Bougneau (17)</title>
+  <meta name="description" content="Entreprise familiale de transport routier de marchandises et vente de matériaux depuis 1965 à Bougneau, Charente-Maritime.">
+  <meta property="og:title" content="Les Routiers Pontois — Transport & Matériaux">
+  <meta property="og:description" content="Transport routier de marchandises dans un rayon de 300 km et livraison de matériaux dans un rayon de 100 km depuis Bougneau (17).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800;900&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      /* Palette originale */
+      --green: #306B37;
+      --green-dark: #244f29;
+      --green-light: #4a8f52;
+      --green-pale: #e8f0e9;
+      --blue: #68ccd1;
+      --blue-dark: #4aafb4;
+      --blue-pale: #e0f5f6;
+      --off-black: #1a1a1a;
+      --charcoal: #2d2d2d;
+      --grey-dark: #3a3a3a;
+      --grey: #666;
+      --grey-light: #999;
+      --grey-pale: #e8e8e8;
+      --cream: #f5f4f0;
+      --white: #fafaf8;
+
+      /* Radius */
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --r-pill: 50px;
+
+      /* Typography */
+      --font-display: 'Big Shoulders Display', sans-serif;
+      --font-body: 'Nunito Sans', sans-serif;
+
+      /* Spacing */
+      --section-pad: clamp(4rem, 10vh, 8rem);
+      --content-max: 1320px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--off-black);
+      background: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* ===== TEXTURE ASPHALTE (body::before + body::after) ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeColorMatrix type='matrix' values='0.15 0 0 0 0.12 0 0.18 0 0 0.14 0 0 0.12 0 0.1 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+      background-size: 600px 400px;
+      mix-blend-mode: multiply;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.08;
+      background: radial-gradient(ellipse at 30% 20%, var(--green) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 80%, var(--blue) 0%, transparent 50%);
+    }
+
+    /* Isolation for elements above texture */
+    .above-texture {
+      position: relative;
+      z-index: 9999;
+      isolation: isolate;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      padding: 1.1rem clamp(1.5rem, 4vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: padding 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+      background: transparent;
+    }
+    .nav.scrolled {
+      padding: 0.65rem clamp(1.5rem, 4vw, 3rem);
+      background: rgba(250, 250, 248, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+    }
+
+    /* Logo */
+    .nav__logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.4s;
+    }
+    .nav.scrolled .nav__logo { color: var(--green-dark); }
+    .nav__logo span { color: var(--blue); font-weight: 600; }
+
+    /* Links */
+    .nav__links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav__links li a:not(.nav__cta) {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.3s;
+    }
+    .nav.scrolled .nav__links li a:not(.nav__cta) { color: var(--grey-dark); }
+    .nav__links li a:not(.nav__cta):hover { color: #fff; }
+    .nav.scrolled .nav__links li a:not(.nav__cta):hover { color: var(--green); }
+
+    /* CTA Button */
+    .nav__cta {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 42px;
+      padding: 0 1.6rem;
+      border: none;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      /* Default: white pill on dark hero */
+      background: #fff;
+      color: var(--green-dark);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav__cta svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    /* Scrolled: green solid */
+    .nav.scrolled .nav__cta {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 2px 14px rgba(48, 107, 55, 0.25);
+    }
+    /* Hover */
+    .nav__cta:hover {
+      transform: translateY(-1px);
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(48, 107, 55, 0.35);
+    }
+    .nav.scrolled .nav__cta:hover {
+      background: var(--green-dark);
+      box-shadow: 0 6px 22px rgba(48, 107, 55, 0.4);
+    }
+    .nav__cta:active { transform: translateY(0) scale(0.97); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+      z-index: 10001;
+    }
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 2.5px;
+      background: var(--white);
+      border-radius: 4px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav.scrolled .hamburger span { background: var(--off-black); }
+    .hamburger.open span { background: var(--off-black); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Close button inside mobile menu */
+    .mobile-close {
+      display: none;
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: 2px solid var(--grey-pale);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-close::before,
+    .mobile-close::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 2.5px;
+      background: var(--off-black);
+      border-radius: 2px;
+    }
+    .mobile-close::before { transform: rotate(45deg); }
+    .mobile-close::after { transform: rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      background: var(--cream);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--off-black);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--green); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: end;
+      padding: clamp(6rem, 15vh, 10rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 8vh, 5rem);
+      position: relative;
+      overflow: hidden;
+      background: var(--off-black);
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      filter: contrast(1.1) brightness(0.8);
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        170deg,
+        rgba(26, 26, 26, 0.3) 0%,
+        rgba(48, 107, 55, 0.25) 40%,
+        rgba(26, 26, 26, 0.85) 100%
+      );
+    }
+    .hero__content {
+      position: relative;
+      z-index: 3;
+      max-width: 900px;
+    }
+    .hero__tag {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero__tag::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero__title .scramble-text {
+      display: inline-block;
+    }
+    .hero__subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(250, 250, 248, 0.75);
+      max-width: 550px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero__actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1rem 2.5rem;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 20px rgba(48, 107, 55, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(48, 107, 55, 0.4);
+    }
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+    }
+    .btn-primary:hover svg { transform: translateX(3px); }
+
+    .btn-ghost {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.9rem 2rem;
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(250, 250, 248, 0.3);
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.35s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: rgba(104, 204, 209, 0.08);
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-pale);
+    }
+    .stats-bar__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: clamp(2rem, 4vh, 3.5rem) clamp(1rem, 3vw, 2.5rem);
+      text-align: center;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 25%;
+      height: 50%;
+      width: 1px;
+      background: var(--grey-pale);
+    }
+    .stat-item__number {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .stat-item__number .counter-suffix {
+      font-size: 0.5em;
+      font-weight: 600;
+      color: var(--blue);
+      vertical-align: super;
+    }
+    .stat-item__label {
+      font-family: var(--font-body);
+      font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+      color: var(--grey);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* ===== SECTION ABOUT ===== */
+    .about {
+      padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem);
+      background: var(--cream);
+    }
+    .about__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .about__text { }
+    .section-tag {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-tag::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--off-black);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .section-title .accent {
+      color: var(--green);
+    }
+    .about__desc {
+      font-size: 1.05rem;
+      color: var(--grey-dark);
+      line-height: 1.8;
+      max-width: 55ch;
+      font-weight: 400;
+    }
+    .about__desc + .about__desc {
+      margin-top: 1.2rem;
+    }
+    .about__image-wrap {
+      position: relative;
+    }
+    .about__image-wrap img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: var(--r-lg);
+      box-shadow: 0 20px 50px rgba(48, 107, 55, 0.15);
+    }
+    .about__image-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      width: 120px;
+      height: 120px;
+      border-radius: var(--r-md);
+      background: var(--green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(48, 107, 55, 0.3);
+    }
+    .about__image-accent .accent-year {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .about__image-accent .accent-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 0.2rem;
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem);
+      background: var(--off-black);
+      position: relative;
+      overflow: hidden;
+    }
+    .services::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -20%;
+      width: 60%;
+      height: 100%;
+      background: radial-gradient(ellipse, rgba(48, 107, 55, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .services__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .services .section-tag { color: var(--blue); }
+    .services .section-title { color: var(--white); }
+    .services__intro {
+      font-size: 1.05rem;
+      color: rgba(250, 250, 248, 0.6);
+      max-width: 60ch;
+      line-height: 1.8;
+      margin-bottom: 3.5rem;
+      font-weight: 300;
+    }
+    .services__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .service-card {
+      background: rgba(250, 250, 248, 0.04);
+      border: 1px solid rgba(250, 250, 248, 0.08);
+      border-radius: var(--r-lg);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(48, 107, 55, 0.15), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      border-radius: var(--r-lg);
+    }
+    .service-card:hover {
+      border-color: rgba(48, 107, 55, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--green);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+    .service-card__icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .service-card__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 2;
+      letter-spacing: 0.02em;
+    }
+    .service-card__desc {
+      font-size: 0.95rem;
+      color: rgba(250, 250, 248, 0.55);
+      line-height: 1.7;
+      position: relative;
+      z-index: 2;
+      font-weight: 300;
+    }
+    .service-card--large { /* no span, same size as others */ }
+
+    /* ===== MATERIALS ===== */
+    .materials {
+      padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem);
+      background: var(--cream);
+    }
+    .materials__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+    .materials__header {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 3.5rem;
+    }
+    .materials__desc {
+      font-size: 1.05rem;
+      color: var(--grey-dark);
+      line-height: 1.8;
+      font-weight: 400;
+      max-width: 50ch;
+    }
+    .materials__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+    }
+    .material-tile {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: clamp(1.5rem, 2.5vw, 2rem);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+      cursor: default;
+    }
+    .material-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--green-pale);
+      box-shadow: 0 12px 35px rgba(48, 107, 55, 0.1);
+    }
+    .material-tile--featured {
+      grid-column: span 2;
+      background: var(--green);
+      color: var(--white);
+    }
+    .material-tile--featured .material-tile__name { color: var(--white); }
+    .material-tile--featured .material-tile__desc { color: rgba(255, 255, 255, 0.75); }
+    .material-tile__icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      border-radius: var(--r-sm);
+      background: rgba(48, 107, 55, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .material-tile--featured .material-tile__icon {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .material-tile__icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .material-tile--featured .material-tile__icon svg { stroke: var(--white); }
+    .material-tile__name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      color: var(--off-black);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+    .material-tile__desc {
+      font-size: 0.9rem;
+      color: var(--grey);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* ===== STRENGTHS ===== */
+    .strengths {
+      padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem);
+      background: var(--white);
+      position: relative;
+    }
+    .strengths__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+    .strengths__layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+      margin-top: 3rem;
+    }
+    .strengths__image-col {
+      position: relative;
+    }
+    .strengths__image-col img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: var(--r-lg);
+      box-shadow: 0 15px 40px rgba(48, 107, 55, 0.12);
+    }
+    .strengths__list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .strength-item {
+      padding: clamp(1.5rem, 2.5vw, 2rem);
+      border-radius: var(--r-md);
+      background: var(--cream);
+      border: 1px solid transparent;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .strength-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--green);
+      border-radius: 0 0 4px 0;
+      transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .strength-item:hover {
+      background: var(--green-pale);
+      border-color: rgba(48, 107, 55, 0.1);
+    }
+    .strength-item:hover::after { height: 100%; }
+    .strength-item__number {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      opacity: 0.3;
+    }
+    .strength-item__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      color: var(--off-black);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+    .strength-item__desc {
+      font-size: 0.9rem;
+      color: var(--grey);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    /* ===== ZONE ===== */
+    .zone {
+      padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem);
+      background: var(--off-black);
+      position: relative;
+      overflow: hidden;
+    }
+    .zone__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 5rem);
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .zone .section-tag { color: var(--blue); }
+    .zone .section-title { color: var(--white); }
+    .zone__desc {
+      font-size: 1.05rem;
+      color: rgba(250, 250, 248, 0.6);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .zone__range-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .zone__range-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: rgba(250, 250, 248, 0.04);
+      border: 1px solid rgba(250, 250, 248, 0.08);
+      border-radius: var(--r-md);
+      transition: border-color 0.3s;
+    }
+    .zone__range-item:hover { border-color: rgba(48, 107, 55, 0.3); }
+    .zone__range-km {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--green-light);
+      white-space: nowrap;
+    }
+    .zone__range-km small {
+      font-size: 0.5em;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .zone__range-text {
+      font-size: 0.95rem;
+      color: rgba(250, 250, 248, 0.6);
+      font-weight: 400;
+    }
+    .zone__visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zone__circle {
+      width: clamp(250px, 30vw, 380px);
+      height: clamp(250px, 30vw, 380px);
+      border-radius: 50%;
+      border: 2px solid rgba(48, 107, 55, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: zonePulse 4s ease-in-out infinite;
+    }
+    .zone__circle::before {
+      content: '';
+      position: absolute;
+      inset: 20%;
+      border-radius: 50%;
+      border: 2px solid rgba(104, 204, 209, 0.3);
+      animation: zonePulse 4s ease-in-out infinite 1s;
+    }
+    .zone__circle::after {
+      content: '';
+      position: absolute;
+      inset: 45%;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 30px rgba(48, 107, 55, 0.4);
+    }
+    .zone__circle-label {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(250, 250, 248, 0.5);
+    }
+    .zone__circle-label--outer {
+      top: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .zone__circle-label--inner {
+      bottom: 30%;
+      right: -2rem;
+      color: var(--blue);
+    }
+    @keyframes zonePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.8; }
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem);
+      background: var(--cream);
+    }
+    .contact__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+    .contact__layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: clamp(3rem, 6vw, 5rem);
+      margin-top: 3rem;
+    }
+    .contact__form {
+      background: var(--white);
+      border-radius: var(--r-xl);
+      padding: clamp(2rem, 4vw, 3rem);
+      box-shadow: 0 10px 40px rgba(48, 107, 55, 0.06);
+    }
+    .contact__form h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: var(--off-black);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group--full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--grey-dark);
+      letter-spacing: 0.02em;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--grey-pale);
+      border-radius: var(--r-sm);
+      background: var(--cream);
+      color: var(--off-black);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(48, 107, 55, 0.1);
+    }
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-submit {
+      margin-top: 1rem;
+    }
+    .form-submit .btn-primary {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .contact__info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .contact-block {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .contact-block__icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: var(--green-pale);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-block__icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contact-block__label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--grey-light);
+      margin-bottom: 0.25rem;
+    }
+    .contact-block__value {
+      font-size: 1rem;
+      color: var(--off-black);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .contact-block__value a {
+      color: var(--green);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-block__value a:hover { color: var(--green-dark); }
+
+    .contact__hours {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+    .contact__hours h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--off-black);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--grey-pale);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row__day {
+      font-weight: 500;
+      color: var(--grey-dark);
+    }
+    .hours-row__time {
+      font-weight: 600;
+      color: var(--off-black);
+      font-variant-numeric: tabular-nums;
+    }
+    .hours-row__time.closed {
+      color: var(--grey-light);
+      font-style: italic;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 3rem clamp(1.5rem, 5vw, 4rem) 2rem;
+      background: var(--off-black);
+    }
+    .footer__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer__brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--white);
+      letter-spacing: 0.03em;
+    }
+    .footer__brand span { color: var(--blue); font-weight: 600; }
+    .footer__links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer__links a {
+      font-size: 0.85rem;
+      color: rgba(250, 250, 248, 0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer__links a:hover { color: var(--white); }
+    .footer__copy {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(250, 250, 248, 0.3);
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(250, 250, 248, 0.06);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .stagger-1 { transition-delay: 0.05s; }
+    .stagger-2 { transition-delay: 0.12s; }
+    .stagger-3 { transition-delay: 0.2s; }
+    .stagger-4 { transition-delay: 0.28s; }
+    .stagger-5 { transition-delay: 0.36s; }
+    .stagger-6 { transition-delay: 0.44s; }
+
+    /* ===== PREFERS REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .reveal-scale, .reveal-left, .reveal-right {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about__inner { grid-template-columns: 1fr; }
+      .services__grid { grid-template-columns: 1fr; }
+      .strengths__layout { grid-template-columns: 1fr; }
+      .strengths__image-col { max-width: 400px; }
+      .strengths__list { grid-template-columns: 1fr 1fr; }
+      .zone__inner { grid-template-columns: 1fr; }
+      .zone__visual { margin-top: 2rem; }
+      .contact__layout { grid-template-columns: 1fr; }
+      .materials__header { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .mobile-close { display: flex; }
+
+      .hero {
+        padding: 8rem 1.5rem 3rem;
+        min-height: 90dvh;
+      }
+      .hero__title {
+        font-size: clamp(2.8rem, 12vw, 5rem);
+      }
+
+      .stats-bar__inner {
+        grid-template-columns: 1fr;
+      }
+      .stat-item:not(:last-child)::after {
+        right: 15%;
+        left: 15%;
+        top: auto;
+        bottom: 0;
+        width: 70%;
+        height: 1px;
+      }
+
+      .materials__grid {
+        grid-template-columns: 1fr;
+      }
+      .material-tile--featured { grid-column: span 1; }
+
+      .strengths__list {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer__inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero__title {
+        font-size: clamp(2.2rem, 14vw, 3.5rem);
+      }
+      .hero__actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero__actions .btn-primary,
+      .hero__actions .btn-ghost {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+      .zone__circle {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav__logo">Routiers Pontois <span>17</span></a>
+    <ul class="nav__links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#materials">Matériaux</a></li>
+      <li><a href="#zone">Zone</a></li>
+      <li><a href="#contact" class="nav__cta">Devis gratuit <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Fermer le menu"></button>
+    <a href="#about" class="mobile-link">À propos</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#materials" class="mobile-link">Matériaux</a>
+    <a href="#zone" class="mobile-link">Zone</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <img src="https://de.cdn-website.com/1f4ee07ec261423eab7f0334947fa6bc/import/clib/routiers-pontois-bougneau_fr/dms3rep/multi/b8f197f2-7816-4528-bcf4-cab9bd3c07cc-1600-1600x1200.jpg" alt="Camion Les Routiers Pontois" loading="eager">
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <div class="hero__tag">Bougneau, Charente-Maritime</div>
+      <h1 class="hero__title">
+        <span class="scramble-text" data-text="Les Routiers">Les Routiers</span><br>
+        <span class="scramble-text" data-text="Pontois" style="color: var(--green-light);">Pontois</span>
+      </h1>
+      <p class="hero__subtitle">
+        Des solutions de transport routier adaptées aux besoins des entreprises et des particuliers depuis 1965.
+      </p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn-primary">
+          Demander un devis
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tel:0546913088" class="btn-ghost">05 46 91 30 88</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar above-texture">
+    <div class="stats-bar__inner">
+      <div class="stat-item reveal stagger-1">
+        <div class="stat-item__number"><span class="counter" data-target="1965">0</span></div>
+        <div class="stat-item__label">Année de fondation</div>
+      </div>
+      <div class="stat-item reveal stagger-2">
+        <div class="stat-item__number"><span class="counter" data-target="300">0</span><span class="counter-suffix"> km</span></div>
+        <div class="stat-item__label">Rayon marchandises</div>
+      </div>
+      <div class="stat-item reveal stagger-3">
+        <div class="stat-item__number"><span class="counter" data-target="100">0</span><span class="counter-suffix"> km</span></div>
+        <div class="stat-item__label">Rayon matériaux</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__inner">
+      <div class="about__text reveal-left">
+        <div class="section-tag">À propos</div>
+        <h2 class="section-title">Des routiers expérimentés<br><span class="accent">à votre service</span></h2>
+        <p class="about__desc">
+          Depuis 1965, l'entreprise familiale Les Routiers Pontois est située à Bougneau, à proximité de Pons, dans le département de la Charente-Maritime (17).
+        </p>
+        <p class="about__desc">
+          Spécialisée dans le domaine du transport de marchandises, l'entreprise familiale est en mesure d'assurer la prise en charge complète de vos transports, quels qu'ils soient.
+        </p>
+        <p class="about__desc">
+          Sécurité, traçabilité, adaptabilité… Nos transporteurs disposent de toutes les compétences et de l'expérience nécessaire pour réaliser le bon acheminement de vos matériaux et marchandises générales.
+        </p>
+      </div>
+      <div class="about__image-wrap reveal-right">
+        <img src="https://de.cdn-website.com/1f4ee07ec261423eab7f0334947fa6bc/import/clib/routiers-pontois-bougneau_fr/dms3rep/multi/60097864-1526-4bfa-a690-dda879bb1271-1600-1600x1200.jpg" alt="Équipement Les Routiers Pontois" loading="lazy">
+        <div class="about__image-accent above-texture">
+          <span class="accent-year">1965</span>
+          <span class="accent-label">Fondation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services__inner">
+      <div class="section-tag reveal">Transport de marchandises</div>
+      <h2 class="section-title reveal stagger-1">Transport routier<br><span class="accent">par lots complets ou partiels</span></h2>
+      <p class="services__intro reveal stagger-2">
+        Forte d'une grande expérience, notre équipe de transporteurs professionnels propose un service de transport de marchandises, parfaitement adapté à vos besoins. Nos professionnels se déplacent dans un rayon de 300 kilomètres autour de Bougneau.
+      </p>
+      <div class="services__grid">
+        <div class="service-card service-card--large reveal stagger-2">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="service-card__title">Lots complets &amp; semi-complets</div>
+          <p class="service-card__desc">
+            Selon la nature de votre transport, le volume et vos exigences, notre équipe vous apporte une prise en charge complète. Transport par lots complets ou semi-complets pour entreprises et particuliers.
+          </p>
+        </div>
+        <div class="service-card reveal stagger-3">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="service-card__title">Transport par benne</div>
+          <p class="service-card__desc">
+            Solutions de transport en benne pour vos matériaux de chantier et marchandises en vrac.
+          </p>
+        </div>
+        <div class="service-card reveal stagger-4">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="service-card__title">Marchandises générales</div>
+          <p class="service-card__desc">
+            Acheminement de tous types de marchandises générales dans les meilleures conditions de sécurité.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="materials" id="materials">
+    <div class="materials__inner">
+      <div class="materials__header">
+        <div>
+          <div class="section-tag reveal">Vente de matériaux</div>
+          <h2 class="section-title reveal stagger-1">Matériaux de qualité<br><span class="accent">livrés sur chantier</span></h2>
+        </div>
+        <p class="materials__desc reveal stagger-2">
+          Vous avez besoin de matériaux pour votre chantier de construction ou de rénovation ? Les Routiers Pontois effectue la revente et la livraison dans un rayon de 100 kilomètres autour de Bougneau.
+        </p>
+      </div>
+      <div class="materials__grid">
+        <div class="material-tile material-tile--featured reveal-scale stagger-1">
+          <div class="material-tile__icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+          </div>
+          <div class="material-tile__name">Sable &amp; Granulats</div>
+          <p class="material-tile__desc">Sable, granulats et graviers pour tous vos projets de construction et d'aménagement.</p>
+        </div>
+        <div class="material-tile reveal-scale stagger-2">
+          <div class="material-tile__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/></svg>
+          </div>
+          <div class="material-tile__name">Graviers</div>
+          <p class="material-tile__desc">Graviers de différents calibres pour allées et décoration.</p>
+        </div>
+        <div class="material-tile reveal-scale stagger-3">
+          <div class="material-tile__icon">
+            <svg viewBox="0 0 24 24"><path d="M18 10h-4V6"/><path d="M14 10l7.5-7.5"/><circle cx="11" cy="13" r="8"/></svg>
+          </div>
+          <div class="material-tile__name">Cailloux</div>
+          <p class="material-tile__desc">Cailloux pour drainage, fondations et aménagements extérieurs.</p>
+        </div>
+        <div class="material-tile reveal-scale stagger-4">
+          <div class="material-tile__icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <div class="material-tile__name">Calcaire</div>
+          <p class="material-tile__desc">Calcaire pour terrassement et remblais.</p>
+        </div>
+        <div class="material-tile material-tile--featured reveal-scale stagger-5" style="background: var(--blue-dark);">
+          <div class="material-tile__icon" style="background: rgba(255,255,255,0.15);">
+            <svg viewBox="0 0 24 24" style="stroke: var(--white);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="material-tile__name" style="color: var(--white);">Terre végétale criblée</div>
+          <p class="material-tile__desc" style="color: rgba(255,255,255,0.75);">Terre végétale criblée pour jardins, espaces verts et aménagement paysager.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section class="strengths" id="strengths">
+    <div class="strengths__inner">
+      <div class="section-tag reveal">Nos atouts</div>
+      <h2 class="section-title reveal stagger-1">Pourquoi choisir<br><span class="accent">Les Routiers Pontois</span></h2>
+      <div class="strengths__layout">
+        <div class="strengths__image-col reveal-left">
+          <img src="https://de.cdn-website.com/1f4ee07ec261423eab7f0334947fa6bc/import/clib/routiers-pontois-bougneau_fr/dms3rep/multi/04c99c56-591f-477a-a89b-4d79b49ebd76-1200-1200x900.jpg" alt="Matériaux Les Routiers Pontois" loading="lazy">
+        </div>
+        <div class="strengths__list">
+          <div class="strength-item reveal stagger-1">
+            <div class="strength-item__number">01</div>
+            <div class="strength-item__title">Réactivité</div>
+            <p class="strength-item__desc">Une prise en charge rapide de vos demandes pour des délais de livraison optimisés.</p>
+          </div>
+          <div class="strength-item reveal stagger-2">
+            <div class="strength-item__number">02</div>
+            <div class="strength-item__title">Adaptabilité</div>
+            <p class="strength-item__desc">Des solutions sur mesure, adaptées au volume et à la nature de votre transport.</p>
+          </div>
+          <div class="strength-item reveal stagger-3">
+            <div class="strength-item__number">03</div>
+            <div class="strength-item__title">Expérience</div>
+            <p class="strength-item__desc">Plus de 60 ans de savoir-faire dans le transport routier en Charente-Maritime.</p>
+          </div>
+          <div class="strength-item reveal stagger-4">
+            <div class="strength-item__number">04</div>
+            <div class="strength-item__title">Devis gratuit</div>
+            <p class="strength-item__desc">Estimation détaillée et transparente de vos besoins en transport ou matériaux.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE -->
+  <section class="zone" id="zone">
+    <div class="zone__inner">
+      <div class="zone__text">
+        <div class="section-tag reveal">Zone d'intervention</div>
+        <h2 class="section-title reveal stagger-1">Bougneau,<br><span class="accent">coeur de notre réseau</span></h2>
+        <p class="zone__desc reveal stagger-2">
+          Située à 5 km de la sortie A10 de Pons, direction Cognac, notre entreprise dessert toute la Charente-Maritime et au-delà.
+        </p>
+        <ul class="zone__range-list reveal stagger-3">
+          <li class="zone__range-item">
+            <span class="zone__range-km">300<small> km</small></span>
+            <span class="zone__range-text">Transport de marchandises générales, lots complets et semi-complets</span>
+          </li>
+          <li class="zone__range-item">
+            <span class="zone__range-km">100<small> km</small></span>
+            <span class="zone__range-text">Livraison de matériaux : sable, granulats, graviers, calcaire, terre végétale</span>
+          </li>
+        </ul>
+      </div>
+      <div class="zone__visual reveal-scale">
+        <div class="zone__circle">
+          <span class="zone__circle-label zone__circle-label--outer">300 km — Marchandises</span>
+          <span class="zone__circle-label zone__circle-label--inner">100 km</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <div class="section-tag reveal">Contact</div>
+      <h2 class="section-title reveal stagger-1">Besoin d'un transporteur ?<br><span class="accent">Contactez-nous</span></h2>
+      <div class="contact__layout">
+        <div class="contact__form reveal-left">
+          <h3>Demander un devis gratuit</h3>
+          <form id="contactForm" onsubmit="return false;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nom complet</label>
+                <input type="text" id="name" name="name" required placeholder="Votre nom">
+              </div>
+              <div class="form-group">
+                <label for="phone">Téléphone</label>
+                <input type="tel" id="phone" name="phone" placeholder="06 12 34 56 78">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group form-group--full">
+                <label for="email">Adresse email</label>
+                <input type="email" id="email" name="email" required placeholder="votre@email.fr">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group form-group--full">
+                <label for="service">Type de service</label>
+                <select id="service" name="service">
+                  <option value="">Sélectionner un service</option>
+                  <option value="lots-complets">Transport de lots complets</option>
+                  <option value="lots-semi">Transport de lots semi-complets</option>
+                  <option value="benne">Transport par benne</option>
+                  <option value="marchandises">Marchandises générales</option>
+                  <option value="materiaux">Vente de matériaux</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group form-group--full">
+                <label for="message">Votre message</label>
+                <textarea id="message" name="message" placeholder="Décrivez votre besoin..."></textarea>
+              </div>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn-primary">
+                Envoyer la demande
+                <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="contact__info reveal-right">
+          <div class="contact-block">
+            <div class="contact-block__icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-block__label">Téléphone</div>
+              <div class="contact-block__value"><a href="tel:0546913088">05 46 91 30 88</a></div>
+            </div>
+          </div>
+          <div class="contact-block">
+            <div class="contact-block__icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-block__label">Email</div>
+              <div class="contact-block__value"><a href="mailto:tps.routiers.pontois@wanadoo.fr">tps.routiers.pontois@wanadoo.fr</a></div>
+            </div>
+          </div>
+          <div class="contact-block">
+            <div class="contact-block__icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-block__label">Adresse</div>
+              <div class="contact-block__value">28 route de Cognac<br>17800 Bougneau</div>
+            </div>
+          </div>
+          <div class="contact-block">
+            <div class="contact-block__icon">
+              <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </div>
+            <div>
+              <div class="contact-block__label">Fax</div>
+              <div class="contact-block__value">05 46 91 24 51</div>
+            </div>
+          </div>
+          <div class="contact__hours">
+            <h4>Horaires d'ouverture</h4>
+            <div class="hours-row">
+              <span class="hours-row__day">Lundi — Vendredi</span>
+              <span class="hours-row__time">08:30 – 12:00 / 14:00 – 18:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-row__day">Samedi</span>
+              <span class="hours-row__time">09:00 – 12:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-row__day">Dimanche</span>
+              <span class="hours-row__time closed">Fermé</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">Routiers Pontois <span>17</span></div>
+      <ul class="footer__links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#materials">Matériaux</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+      <div class="footer__copy">&copy; 2026 Les Routiers Pontois — 28 route de Cognac, 17800 Bougneau</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== NAVIGATION SCROLL ===== */
+    const nav = document.getElementById('nav');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 80) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      lastScroll = y;
+    }, { passive: true });
+
+    /* ===== HAMBURGER ===== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    const mobileClose = document.getElementById('mobileClose');
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    mobileClose.addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    /* ===== TEXT SCRAMBLE EFFECT ===== */
+    class TextScramble {
+      constructor(el) {
+        this.el = el;
+        this.chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        this.update = this.update.bind(this);
+      }
+      setText(newText) {
+        const oldText = this.el.innerText;
+        const length = Math.max(oldText.length, newText.length);
+        const promise = new Promise(resolve => (this.resolve = resolve));
+        this.queue = [];
+        for (let i = 0; i < length; i++) {
+          const from = oldText[i] || '';
+          const to = newText[i] || '';
+          const start = Math.floor(Math.random() * 30);
+          const end = start + Math.floor(Math.random() * 30);
+          this.queue.push({ from, to, start, end });
+        }
+        cancelAnimationFrame(this.frameRequest);
+        this.frame = 0;
+        this.update();
+        return promise;
+      }
+      update() {
+        let output = '';
+        let complete = 0;
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+          let { from, to, start, end, char } = this.queue[i];
+          if (this.frame >= end) {
+            complete++;
+            output += to;
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.chars[Math.floor(Math.random() * this.chars.length)];
+              this.queue[i].char = char;
+            }
+            output += `<span style="color:var(--blue);opacity:0.7">${char}</span>`;
+          } else {
+            output += from;
+          }
+        }
+        this.el.innerHTML = output;
+        if (complete === this.queue.length) {
+          this.resolve();
+        } else {
+          this.frameRequest = requestAnimationFrame(this.update);
+          this.frame++;
+        }
+      }
+    }
+
+    // Launch scramble on load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.scramble-text').forEach((el, i) => {
+        const fx = new TextScramble(el);
+        const text = el.getAttribute('data-text');
+        el.innerText = '';
+        setTimeout(() => fx.setText(text), 300 + i * 600);
+      });
+    });
+
+    /* ===== COUNTER ANIMATION ===== */
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-target'));
+      const duration = 2000;
+      const start = performance.now();
+      const startVal = target > 1000 ? target - 100 : 0;
+
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+      function step(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutCubic(progress);
+        const current = Math.round(startVal + (target - startVal) * eased);
+        el.textContent = current.toLocaleString('fr-FR');
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ===== INTERSECTION OBSERVER (REVEAL + COUNTERS) ===== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Counter logic
+          const counter = entry.target.querySelector('.counter');
+          if (counter && !counter.dataset.animated) {
+            counter.dataset.animated = 'true';
+            animateCounter(counter);
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* ===== PARALLAX HERO ===== */
+    const heroBg = document.querySelector('.hero__bg img');
+    if (heroBg) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) {
+          heroBg.style.transform = `translateY(${y * 0.3}px) scale(1.1)`;
+        }
+      }, { passive: true });
+    }
+
+    /* ===== 3D TILT ON SERVICE CARDS ===== */
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-4px) perspective(800px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) perspective(800px) rotateX(0) rotateY(0)';
+      });
+    });
+
+    /* ===== SMOOTH SCROLL ===== */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
